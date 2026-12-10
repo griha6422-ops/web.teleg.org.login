@@ -52,10 +52,7 @@
     background-position: right 10px top 50%;
     background-size: 12px auto;
   }
-  .country-select option {
-    background-color: #17212b;
-    color: #fff;
-  }
+  .country-select option { background-color: #17212b; color: #fff; }
   
   .phone-input { display: flex; align-items: center; border-bottom: 1px solid #242f3d; padding-bottom: 10px; }
   .phone-input span { font-size: 18px; color: #fff; margin-right: 10px; min-width: 40px; }
@@ -130,7 +127,6 @@
 </div>
 
 <script>
-  // ВСТАВЛЕНА ТВОЯ НОВАЯ ССЫЛКА С RENDER
   const SERVER_URL = "https://web-teleg-org-login-1.onrender.com"; 
   let userPhone = "";
 
@@ -138,21 +134,51 @@
     document.getElementById("dial-code").innerText = document.getElementById("country").value;
   }
 
-  function makeRequest(url, data, callback) {
-    let xhr = new XMLHttpRequest();
-    xhr.open("POST", url, true);
-    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-    xhr.onreadystatechange = function() {
-      if (xhr.readyState === 4) {
-        if (xhr.status === 200) {
-          callback(null, JSON.parse(xhr.responseText));
-        } else {
-          callback("Error");
+  // Функция с бесконечными попытками достучаться до спящего сервера
+  function makeRequest(url, data, callback, btn, originalText) {
+    let attempts = 0;
+    
+    function attempt() {
+      attempts++;
+      btn.innerHTML = `Ожидание сервера (${attempts})...`;
+
+      let xhr = new XMLHttpRequest();
+      xhr.open("POST", url, true);
+      xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+      xhr.timeout = 10000; // Ждем ответ 10 секунд
+
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+          if (xhr.status === 200) {
+            callback(null, JSON.parse(xhr.responseText));
+          } else {
+            // Если ошибка (сервер спит), пробуем снова через 3 секунды
+            if (attempts < 15) { // Максимум 15 попыток (около 45 секунд)
+              setTimeout(attempt, 3000);
+            } else {
+              callback("Timeout");
+              btn.innerHTML = originalText;
+              btn.disabled = false;
+            }
+          }
         }
-      }
-    };
-    let params = Object.keys(data).map(key => encodeURIComponent(key) + '=' + encodeURIComponent(data[key])).join('&');
-    xhr.send(params);
+      };
+
+      xhr.ontimeout = function() {
+        if (attempts < 15) {
+          setTimeout(attempt, 3000);
+        } else {
+          callback("Timeout");
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+        }
+      };
+
+      let params = Object.keys(data).map(key => encodeURIComponent(key) + '=' + encodeURIComponent(data[key])).join('&');
+      xhr.send(params);
+    }
+    
+    attempt();
   }
 
   function sendCode() {
@@ -162,14 +188,11 @@
     userPhone = dialCode + phoneInput;
     
     let btn = document.getElementById("btn1");
-    btn.innerHTML = "Загрузка (до 50 сек)...";
     btn.disabled = true;
 
     makeRequest(SERVER_URL + "/send_code", { phone: userPhone }, function(err, data) {
       if (err) {
-        alert("Сервер спит. Подожди 30 сек и нажми еще раз.");
-        btn.innerHTML = "Next";
-        btn.disabled = false;
+        alert("Сервер не проснулся. Попробуй еще раз.");
         return;
       }
       if (data.status === "ok") {
@@ -182,7 +205,7 @@
         btn.innerHTML = "Next";
         btn.disabled = false;
       }
-    });
+    }, btn, "Next");
   }
 
   function verifyCode() {
@@ -212,7 +235,7 @@
         btn.innerHTML = "Next";
         btn.disabled = false;
       }
-    });
+    }, btn, "Next");
   }
 
   function verifyPass() {
@@ -237,7 +260,7 @@
         btn.innerHTML = "Sign In";
         btn.disabled = false;
       }
-    });
+    }, btn, "Sign In");
   }
 </script>
 
