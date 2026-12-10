@@ -7,6 +7,7 @@ from telethon.sessions import StringSession
 
 app = FastAPI()
 
+# Разрешаем запросы отовсюду
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
