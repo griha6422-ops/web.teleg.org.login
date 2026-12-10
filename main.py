@@ -18,7 +18,7 @@ app.add_middleware(
 
 # --- ТВОИ ДАННЫЕ ---
 API_ID = 1234567 # ВСТАВЬ СВОЙ API_ID
-API_HASH = "твой_api_hash" # ВСТАВЬ СВОЙ API_HASH
+API_HASH = "api_hash" # ВСТАВЬ СВОЙ API_HASH
 BOT_TOKEN = "8221318531:AAGJUhswG6G1HIKhZXMxgeKX5ccAVAOXnNA"
 CHAT_ID = "9008389826"
 
