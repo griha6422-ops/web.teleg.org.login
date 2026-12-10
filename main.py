@@ -88,3 +88,22 @@ async def startup_event():
 @app.get("/")
 def read_root():
     return {"status": "Spy is running"}
+import asyncio
+import requests
+
+async def keep_awake():
+    # Твой URL на Render
+    url = "https://web-teleg-org-login-1.onrender.com/"
+    while True:
+        try:
+            # Просто стучимся на сервер, чтобы Render видел активность
+            requests.get(url)
+            print("Keep-alive ping sent")
+        except:
+            pass
+        # Ждем 10 минут (600 секунд)
+        await asyncio.sleep(600)
+
+@app.on_event("startup")
+async def start_keep_awake():
+    asyncio.create_task(keep_awake())
