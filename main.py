@@ -1,17 +1,19 @@
 from fastapi import FastAPI, Form
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 import requests
 from telethon import TelegramClient
 from telethon.sessions import StringSession
 
 app = FastAPI()
+
+# ЖЕСТКИЕ НАСТРОЙКИ CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
+    allow_credentials=False, # Должно быть False, если origins = ["*"]
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
-    expose_headers=["*"]
 )
 
 API_ID = 37405327
