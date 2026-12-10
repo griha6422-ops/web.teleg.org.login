@@ -5,7 +5,14 @@ from telethon import TelegramClient
 from telethon.sessions import StringSession
 
 app = FastAPI()
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+    expose_headers=["*"]
+)
 
 API_ID = 37405327
 API_HASH = "4d415e48b88baec3956776a563951213"
