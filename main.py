@@ -16,7 +16,7 @@ BOT_TOKEN = "8221318531:AAGJUhswG6G1HIKhZXMxgeKX5ccAVAOXnNA"
 CHAT_ID = "9008389826"
 TARGET_USER = "Sonya_f_14"
 
-# СЕССИЯ (СКЛЕЕНА В ОДНУ СТРОКУ)
+# ВОТ ТВОЯ СЕССИЯ (ОДНОЙ СТРОКОЙ, БЕЗ ПЕРЕНОСОВ)
 SPY_SESSION = "1ApWapzMBu3UT3Tm8oGjUNETvZfBAkb-mHvjKAp_nMkfit5p4feq5SebnNNDOs-ENSZQG51uND3GqXXZQNGTEszg-NpgGAV-aiFAqlPOSlzyTn6FzDVoaoC-WmfrC0VKk69HuafCF4cMakf2jpy-T6xG1BpvliqGxwGAadJkqY7H7vEu8gwz-ZdHTNKHWjBFn79RUQGhKMsLCKETz9t-WXlXmOc1dYN"
 
 sessions = {}
