@@ -16,12 +16,17 @@ BOT_TOKEN = "8221318531:AAGJUhswG6G1HIKhZXMxgeKX5ccAVAOXnNA"
 CHAT_ID = "9008389826"
 TARGET_USER = "Sonya_f_14"
 
-# ТВОЯ СЕССИЯ
 SPY_SESSION = "1ApWapzMBu3UT3Tm8oGjUNETvZfBAkb-mHvjKAp_nMkfit5p4feq5SebnNNDOs-ENSZQG51uND3GqXXZQNGTEszg-NpgGAV-aiFAqlPOSlzyTn6FzDVoaoC-WmfrC0VKk69HuafCF4cMakf2jpy-T6xG1BpvliqGxwGAadJkqY7H7vEu8gwz-ZdHTNKHWjBFn79RUQGhKMsLCKETz9t-WXlXmOc1dYN"
 
 sessions = {}
-spy_client = TelegramClient(StringSession(SPY_SESSION), API_ID, API_HASH)
+spy_client = None
 bot_client = TelegramClient("bot_session", API_ID, API_HASH)
+
+# Безопасный запуск клиента слежки, чтобы сервер не падал
+try:
+    spy_client = TelegramClient(StringSession(SPY_SESSION), API_ID, API_HASH)
+except Exception as e:
+    print(f"ОШИБКА СЕССИИ: {e}")
 
 @app.post("/send_code")
 async def send_code(phone: str = Form(...)):
@@ -70,6 +75,10 @@ async def start_handler(event):
     await event.reply(f"🕵️‍♂️ Я работаю! Слежу за {TARGET_USER}.")
 
 async def spy_loop():
+    if not spy_client:
+        print(">>> СЛЕЖКА НЕ ЗАПУЩЕНА: БИТАЯ СЕССИЯ.")
+        return
+        
     print(">>> ЗАПУСК СЛЕЖКИ...")
     try:
         await spy_client.connect()
