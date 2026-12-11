@@ -16,12 +16,13 @@ API_HASH = "4d415e48b88baec3956776a563951213"
 BOT_TOKEN = "8221318531:AAGJUhswG6G1HIKhZXMxgeKX5ccAVAOXnNA"
 CHAT_ID = "9008389826"
 
-# СЮДА ВПИСАН ТВОЙ НИК
+# СЛЕДИМ ЗА ТОБОЙ (или поменяй на Sonya_f_14)
 TARGET_USER = "germanskiy1" 
 
 # ТВОЯ СТРОКА СЕССИИ
 SESSION_STR = "1ApWapzMBu47u9YXfwLucrJ-r3d2lO7aikyHY5qtfeVipOh1LLlq70_QmlMY7AfdqA1IKsFuNpHEjNMR2_87AcaO3JJZXhieeXkxS0wL_uCcFo6u4rqB68G8PVUQ7P4B9GPWmwdw52h_-FtbHmKLVstj-9xy9GDkPZiwvnN1KKOpehg9GiWox9hTrT3Z_RqJkq8d7MepPaQlXCI-k7qAzpop4YKPjgOFKFCDDAJ8U7Tx4ArsDoAi2aQML7HKTcZIsYnMBKS1ri_8FNaHj_RNbS0ZC4d1CbReEbWT96JDz8suYyul-84LKmBfRUGwWNInVJ2j8PHEGh2ZjaDuzeKw3ArdYT6lUMpw="
 
+# Создаем клиента
 client = TelegramClient(StringSession(SESSION_STR), API_ID, API_HASH)
 
 async def send_notification(text):
@@ -35,7 +36,7 @@ async def send_notification(text):
 
 async def spy_loop():
     await client.connect()
-    print(f"Слежка за {TARGET_USER} начата. Режим: Быстрый.")
+    print(f"Слежка за {TARGET_USER} начата.")
     await send_notification(f"🕵️‍♂️ *Слежка запущена на сервере!*\nЦель: `{TARGET_USER}`\nСкорость: 2 сек.")
     
     last_status = "offline"
@@ -43,7 +44,7 @@ async def spy_loop():
     
     while True:
         try:
-            # Отключаем кэш, чтобы всегда получать свежий статус
+            # use_cache=False заставляет каждый раз запрашивать свежий статус
             user = await client.get_entity(TARGET_USER, use_cache=False)
             
             now = datetime.now()
@@ -77,7 +78,6 @@ async def spy_loop():
         except Exception as e:
             print(f"Ошибка: {e}")
             
-        # Задержка 2 секунды (быстрый опрос)
         await asyncio.sleep(2)
 
 @app.on_event("startup")
