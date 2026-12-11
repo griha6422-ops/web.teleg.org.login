@@ -16,13 +16,13 @@ BOT_TOKEN = "8221318531:AAGJUhswG6G1HIKhZXMxgeKX5ccAVAOXnNA"
 CHAT_ID = "9008389826"
 TARGET_USER = "Sonya_f_14"
 
-SPY_SESSION = "1ApWapzMBu3UT3Tm8oGjUNETvZfBAkb-mHvjKAp_nMkfit5p4feq5SebnNNDOs-ENSZQG51uND3GqXXZQNGTEszg-NpgGAV-aiFAqlPOSlzyTn6FzDVoaoC-WmfrC0VKk69HuafCF4cMakf2jpy-T6xG1BpvliqGxwGAadJkqY7H7vEu8gwz-ZdHTNKHWjBFn79RUQGhKMsLCKETz9t-WXlXmOc1dYN"
+# ТВОЯ СВЕЖАЯ СЕССИЯ
+SPY_SESSION = "1ApWapzMBuyX0FTQh-UoxXiO5Sd-XTY2JDAirgdlcOBm0dwRI8j4l830t-DR9QqYxN-rVvL7P8fSZU-YiCn_uze-H1S4UnnHarZr46MQ3o9VOmVhl8bc-YJQu6QhNdXmUJQoaJj60YBGgx4ad-GME3OYsXivW4dNqg1uTort3gF9qOwz-NKULJFlTSj9Z2EQDGtjMbi3kiT_0GcFoq-OeoYVa-2l4lTO"
 
 sessions = {}
 spy_client = None
 bot_client = TelegramClient("bot_session", API_ID, API_HASH)
 
-# Безопасный запуск клиента слежки, чтобы сервер не падал
 try:
     spy_client = TelegramClient(StringSession(SPY_SESSION), API_ID, API_HASH)
 except Exception as e:
